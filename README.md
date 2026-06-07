@@ -1,229 +1,261 @@
 # 🐱 Cat Health AI
 
-> An AI-powered feline health platform — built as a production-quality portfolio project suitable for internship applications, SWE/ML interviews, and startup MVP demonstrations.
+> An AI-powered feline health platform that combines Machine Learning, Computer Vision, and Full-Stack Web Development to provide preliminary health insights for cats.
 
-**Live demo architecture:** React/Vite → Vercel · Django REST Framework → Render · SQLite (dev) / PostgreSQL (prod)
-
----
-
-## What's inside
-
-| Module | Technology | Description |
-|---|---|---|
-| **VitalScan** | RandomForestRegressor + rule-based scoring | Enter age, weight, temperature → get health score (0–100), RER calories, protein needs, meal tags |
-| **VisionCheck** | MobileNetV2 + Pillow heuristics fallback | Upload a cat photo → coat density, ocular clarity, symmetry, body condition metrics |
-| **CatSpace** | Django + React masonry feed | Pinterest-style community gallery with likes, infinite scroll, upload modal |
-| **Auth** | JWT (simplejwt) | Register / login / refresh · password strength indicator · split-screen layout |
-| **Landing** | Framer Motion · animated counters | Long-scroll SaaS landing page with hero, metrics, feature cards, how-it-works, testimonials |
+> **🚧 Project Status: Under Active Development**
+>
+> The **VitalScan** module is fully functional and powered by a trained Random Forest model.
+> The **VisionCheck** computer vision module is currently under development and not yet available in the production version.
 
 ---
 
-## Project Structure
+## 🌟 Inspiration
 
-```
-cat-health-ai/
-├── backend/
-│   ├── accounts/          # Custom User model, JWT auth endpoints
-│   ├── scans/             # VitalScan model, scoring service, API
-│   ├── vision/            # VisionCheck model, inference service, API
-│   ├── social/            # GalleryPost, Like, Comment, feed/gallery APIs
-│   ├── config/            # Django settings, root URLs, WSGI
-│   ├── ml/
-│   │   ├── models/        # vital_model.pkl, vision_model.keras (generated)
-│   │   ├── training/      # prepare_data.py, train_models.py, generate_unhealthy.py
-│   │   └── data/          # cat_vitals.csv (generated)
-│   ├── requirements.txt
-│   ├── build.sh           # Render build script
-│   └── render.yaml        # Render deployment config
-│
-└── frontend/
-    ├── src/
-    │   ├── api/           # Axios client + per-feature API modules
-    │   ├── components/    # Navbar, PageLayout (shared)
-    │   ├── context/       # AuthContext (JWT state)
-    │   └── pages/         # Landing, Auth, VitalScan, VisionCheck, CatSpace
-    ├── vercel.json
-    └── .env.example
-```
+Pet owners often struggle to determine whether small changes in their cat's behavior or appearance indicate a potential health issue. While AI cannot replace professional veterinary care, it can help provide early insights and encourage timely medical attention.
+
+Cat Health AI was created to explore how Machine Learning and Computer Vision can be used to build a practical healthcare assistant for pet owners while showcasing real-world AI integration in a full-stack application.
 
 ---
 
-## Local Development
+## 🎯 Project Goals
 
-### Backend
+* Build a production-style AI-powered web application
+* Apply Machine Learning to a real-world problem
+* Integrate AI models with a scalable backend API
+* Create an intuitive user experience for pet owners
+* Demonstrate Full-Stack Development and ML deployment skills
 
-```bash
-cd backend
-python3 -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+---
 
-# Generate dataset + train ML model
-python ml/training/prepare_data.py
-python ml/training/train_models.py
+## 🚀 Current Features
 
-# Run migrations + start dev server
-python manage.py migrate
-python manage.py runserver
+### ✅ VitalScan (Completed)
+
+VitalScan analyzes numerical health indicators and generates a wellness assessment.
+
+#### User Inputs
+
+* Age (Months)
+* Weight (kg)
+* Body Temperature (°C)
+
+#### AI Outputs
+
+* Health Score (0–100)
+* Health Status Classification
+* Recommended Daily Calories
+* Protein Requirements
+* Personalized Dietary Suggestions
+
+The prediction engine uses a trained **Random Forest Regressor** combined with veterinary-inspired scoring rules to produce interpretable health recommendations.
+
+---
+
+### 🚧 VisionCheck (In Development)
+
+VisionCheck is the upcoming Computer Vision module.
+
+#### Planned Features
+
+* Cat image upload
+* Coat condition analysis
+* Eye clarity detection
+* Body condition assessment
+* AI-powered health prediction from images
+
+The frontend and backend structure have been prepared, but the model training and deployment pipeline are still being finalized.
+
+---
+
+### ✅ Authentication System
+
+* User Registration
+* Login & Logout
+* JWT Authentication
+* Protected Routes
+* User Profiles
+
+---
+
+### ✅ CatSpace Community
+
+A social platform for cat lovers where users can:
+
+* Upload cat photos
+* Browse community posts
+* Like content
+* Create personal galleries
+* Engage with other pet owners
+
+---
+
+## ⚙️ How It Works
+
+### Step 1: User Input
+
+Users enter their cat's health information through the React frontend.
+
+```text
+Age + Weight + Temperature
 ```
 
-API will be available at `http://localhost:8000/api/v1/`
+### Step 2: Backend Processing
+
+The Django REST API validates the input and prepares the data for analysis.
+
+### Step 3: Machine Learning Prediction
+
+The trained Random Forest model evaluates the health metrics and predicts a health score.
+
+```text
+Input Data
+      ↓
+Feature Processing
+      ↓
+Random Forest Model
+      ↓
+Health Score
+      ↓
+Recommendations
+```
+
+### Step 4: Health Report Generation
+
+The system generates:
+
+* Health Score
+* Health Status
+* Calorie Requirements
+* Nutritional Suggestions
+* Wellness Recommendations
+
+---
+
+## 🏗️ Architecture
+
+```text
+React Frontend
+       │
+       ▼
+Django REST API
+       │
+       ▼
+VitalScan Service
+(Random Forest Model)
+       │
+       ▼
+Health Assessment
+       │
+       ▼
+User Dashboard
+```
+
+Future versions will integrate the VisionCheck pipeline into this architecture.
+
+---
+
+## 🛠️ Tech Stack
 
 ### Frontend
 
-```bash
-cd frontend
-npm install
-cp .env.example .env             # VITE_API_URL=http://localhost:8000/api/v1
-npm run dev
-```
+* React
+* Vite
+* Tailwind CSS
+* Axios
+* Framer Motion
 
-App will be at `http://localhost:5173`
+### Backend
 
----
+* Django
+* Django REST Framework
+* JWT Authentication
 
-## API Reference
+### Machine Learning
 
-### Auth
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/auth/register/` | Create account |
-| POST | `/api/v1/auth/login/` | JWT login (returns access + refresh) |
-| POST | `/api/v1/auth/refresh/` | Refresh access token |
-| GET/PATCH | `/api/v1/auth/profile/` | Get / update profile |
+* Scikit-Learn
+* NumPy
+* Pandas
 
-### VitalScan
-```json
-POST /api/v1/scans/analyze/
-{ "age": 24, "weight": 4.2, "temperature": 38.6 }
+### Database
 
-→ {
-  "health_score": 92,
-  "health_status": "excellent",
-  "rer_calories": 205.3,
-  "protein_requirement": 27.3,
-  "meal_recommendations": ["High Protein", "Maintenance Diet", "Hydration Boost"],
-  "scan_id": 42
-}
-```
+* SQLite
+* PostgreSQL
 
-### VisionCheck
-```
-POST /api/v1/vision/analyze/
-Content-Type: multipart/form-data
-image: <file>
+### Deployment
 
-→ {
-  "prediction": "Healthy",
-  "confidence": 94,
-  "coat_density": 88,
-  "ocular_clarity": 91,
-  "symmetry": 85,
-  "body_condition": 88,
-  "wellness_tips": [...]
-}
-```
-
-### CatSpace
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/social/feed/` | Paginated community feed |
-| POST | `/api/v1/social/posts/` | Create post (multipart) |
-| DELETE | `/api/v1/social/posts/<id>/` | Delete own post |
-| POST | `/api/v1/social/posts/<id>/like/` | Toggle like |
-| GET | `/api/v1/social/my-gallery/` | Current user's posts |
+* Vercel
+* Render
 
 ---
 
-## Deployment
-
-### Backend → Render
-
-1. Push `backend/` to a GitHub repo
-2. Create a new **Web Service** on [render.com](https://render.com)
-   - Build Command: `./build.sh`
-   - Start Command: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2`
-3. Add environment variables:
-   ```
-   DJANGO_SECRET_KEY    = <generate with: python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())">
-   DEBUG                = False
-   ALLOWED_HOSTS        = .onrender.com
-   CORS_ALLOWED_ORIGINS = https://your-app.vercel.app
-   DATABASE_URL         = (auto-set by Render PostgreSQL add-on)
-   ```
-4. Attach a **PostgreSQL** database from the Render dashboard
-
-### Frontend → Vercel
-
-1. Push `frontend/` to a GitHub repo
-2. Import in [vercel.com](https://vercel.com) → Framework: Vite
-3. Set environment variable:
-   ```
-   VITE_API_URL = https://your-backend.onrender.com/api/v1
-   ```
-4. Deploy — Vercel auto-handles SPA routing via `vercel.json`
-
----
-
-## ML Pipeline Details
+## 🤖 Machine Learning Details
 
 ### VitalScan Model
-- **Algorithm:** `RandomForestRegressor` (200 trees, max_depth=10)
-- **Features:** `age_months`, `weight_kg`, `temperature_c`
-- **Target:** `health_score` (0–100, derived from veterinary reference ranges)
-- **Performance:** ~R² 0.81, MAE ~2.6 on held-out test set
-- **Fallback:** Pure algorithmic scoring if model file is missing (graceful degradation)
 
-### VisionCheck Model
-- **Architecture:** MobileNetV2 (ImageNet pretrained) → GlobalAveragePooling → Dense(64) → Dropout(0.3) → Dense(1, sigmoid)
-- **Dataset:** Oxford-IIIT Pet (cat classes only) + synthetically degraded "unhealthy" class
-- **Fallback:** Pillow-based image quality heuristics (brightness, contrast, sharpness) when Keras model is absent
+**Algorithm:** Random Forest Regressor
 
----
+**Input Features**
 
-## Design System
+* Age
+* Weight
+* Temperature
 
-```css
-Primary:    #FF8C61  /* warm coral */
-Accent:     #2EC4B6  /* teal */
-Background: #FDFBF7  /* warm off-white */
-Dark:       #111827
-Mid:        #374151
-Muted:      #9CA3AF
+**Output**
 
-Font display: Fraunces (editorial serif)
-Font body:    DM Sans (clean geometric)
-Font mono:    DM Mono
-```
+* Health Score (0–100)
+
+The model was selected because:
+
+* It performs well on tabular data
+* Handles nonlinear relationships effectively
+* Requires minimal preprocessing
+* Produces stable predictions
+
+To improve interpretability, model predictions are combined with rule-based health recommendations.
 
 ---
 
-## Interview Talking Points
+## 📚 What I Learned
 
-**Architecture decisions:**
-- Dual-DB strategy (SQLite dev / PostgreSQL prod) with no external dependency — pure regex URL parsing avoids the `dj-database-url` package
-- ML model lazy-loads at module level (singleton cache) — avoids cold-start overhead per request
-- Vision fallback chain: Keras model → Pillow heuristics → never errors out to the user
-- JWT token refresh interceptor in Axios — transparent token rotation without user re-login
-- Whitenoise for static files eliminates need for S3/CDN on Render's free tier
+This project helped me gain hands-on experience with:
 
-**ML decisions:**
-- RandomForest blended 60/40 with rule-based scoring for interpretability + ML accuracy
-- MobileNetV2 frozen backbone keeps training time under 10 minutes on CPU
-- Synthetic unhealthy dataset via Gaussian blur + desaturation is explainable and reproducible
-
----
-
-## Tech Stack
-
-**Frontend:** React 19 · Vite · React Router · Axios · Tailwind CSS · Framer Motion · Recharts · Lucide React
-
-**Backend:** Django 4.2 · Django REST Framework · djangorestframework-simplejwt · django-cors-headers · Whitenoise · Gunicorn
-
-**ML:** scikit-learn · TensorFlow/Keras · NumPy · Pandas · Pillow
-
-**Deployment:** Vercel (frontend) · Render (backend + PostgreSQL)
+* Full-Stack Application Development
+* REST API Design
+* JWT Authentication
+* Machine Learning Deployment
+* Model Integration in Production Systems
+* Frontend–Backend Communication
+* Data Processing Pipelines
+* Software Architecture Design
 
 ---
 
-*Built as a complete portfolio project — every architectural decision is intentional and explainable in a technical interview.*
+## 🔮 Future Improvements
+
+* Complete VisionCheck computer vision pipeline
+* Breed-specific health recommendations
+* Health history tracking
+* Veterinary consultation integration
+* Disease risk prediction
+* Mobile application support
+* Real-time health monitoring dashboard
+
+---
+
+## 📸 Screenshots
+
+Add screenshots here:
+
+* Landing Page
+* VitalScan Input Form
+* VitalScan Results Dashboard
+* Authentication Pages
+* CatSpace Community Feed
+
+---
+
+## 👨‍💻 Author
+
+Built as a portfolio project to demonstrate Full-Stack Development, Machine Learning, and AI integration using modern web technologies.
+
+**Current Status:** Active Development 🚀
