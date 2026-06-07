@@ -9,7 +9,7 @@
 
 ---
 
-## 🌟 Inspiration
+##  Inspiration
 
 Pet owners often struggle to determine whether small changes in their cat's behavior or appearance indicate a potential health issue. While AI cannot replace professional veterinary care, it can help provide early insights and encourage timely medical attention.
 
@@ -17,7 +17,7 @@ Cat Health AI was created to explore how Machine Learning and Computer Vision ca
 
 ---
 
-## 🎯 Project Goals
+##  Project Goals
 
 * Build a production-style AI-powered web application
 * Apply Machine Learning to a real-world problem
@@ -27,9 +27,9 @@ Cat Health AI was created to explore how Machine Learning and Computer Vision ca
 
 ---
 
-## 🚀 Current Features
+##  Current Features
 
-### ✅ VitalScan (Completed)
+###  VitalScan (Completed)
 
 VitalScan analyzes numerical health indicators and generates a wellness assessment.
 
@@ -51,7 +51,7 @@ The prediction engine uses a trained **Random Forest Regressor** combined with v
 
 ---
 
-### 🚧 VisionCheck (In Development)
+###  VisionCheck (In Development)
 
 VisionCheck is the upcoming Computer Vision module.
 
@@ -67,7 +67,7 @@ The frontend and backend structure have been prepared, but the model training an
 
 ---
 
-### ✅ Authentication System
+###  Authentication System
 
 * User Registration
 * Login & Logout
@@ -77,7 +77,7 @@ The frontend and backend structure have been prepared, but the model training an
 
 ---
 
-### ✅ CatSpace Community
+###  CatSpace Community
 
 A social platform for cat lovers where users can:
 
@@ -89,7 +89,7 @@ A social platform for cat lovers where users can:
 
 ---
 
-## ⚙️ How It Works
+##  How It Works
 
 ### Step 1: User Input
 
@@ -131,7 +131,7 @@ The system generates:
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```text
 React Frontend
@@ -154,7 +154,7 @@ Future versions will integrate the VisionCheck pipeline into this architecture.
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### Frontend
 
@@ -188,7 +188,7 @@ Future versions will integrate the VisionCheck pipeline into this architecture.
 
 ---
 
-## 🤖 Machine Learning Details
+##  Machine Learning Details
 
 ### VitalScan Model
 
@@ -215,7 +215,7 @@ To improve interpretability, model predictions are combined with rule-based heal
 
 ---
 
-## 📚 What I Learned
+##  What I Learned
 
 This project helped me gain hands-on experience with:
 
@@ -230,7 +230,7 @@ This project helped me gain hands-on experience with:
 
 ---
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 * Complete VisionCheck computer vision pipeline
 * Breed-specific health recommendations
@@ -242,20 +242,9 @@ This project helped me gain hands-on experience with:
 
 ---
 
-## 📸 Screenshots
 
-Add screenshots here:
-
-* Landing Page
-* VitalScan Input Form
-* VitalScan Results Dashboard
-* Authentication Pages
-* CatSpace Community Feed
-
----
-
-## 👨‍💻 Author
+##  Author
 
 Built as a portfolio project to demonstrate Full-Stack Development, Machine Learning, and AI integration using modern web technologies.
 
-**Current Status:** Active Development 🚀
+**Current Status:** Active Development 
